@@ -10,10 +10,17 @@ const AgentPanel = () => {
 
   return (
     <div className="container">
+      <div className="page-header">
+        <h2>Agent Operations Panel</h2>
+        <p className="page-subtitle">
+          Lazy-loaded delivery agent workspace for parcel status progression and hub operations.
+        </p>
+      </div>
+
       <div className="card">
-        <h2>Agent Panel — Parcel Status & Hub Operations</h2>
-        <p style={{ color: '#475569', marginTop: '0.5rem' }}>
-          Placeholder for delivery agent parcel status updates (booked → in-transit → out-for-delivery → delivered) and hub operational toggles.
+        <h3 style={{ marginBottom: '0.5rem' }}>Parcel Status Updates</h3>
+        <p style={{ color: '#64748b' }}>
+          Placeholder for delivery agent parcel status updates (booked → in-transit → out-for-delivery → delivered) and hub availability toggles.
         </p>
       </div>
     </div>

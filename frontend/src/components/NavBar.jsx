@@ -1,31 +1,46 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const NavBar = () => {
   const { token, customer, role, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     logout();
     navigate('/');
   };
 
+  const isActive = (path) => (location.pathname === path ? 'nav-link active' : 'nav-link');
+
   return (
     <nav className="navbar">
       <Link to={token ? '/my-parcels' : '/'} className="navbar-brand">
-        SwiftParcel
+        <span className="brand-icon">SP</span>
+        <span className="brand-text">SwiftParcel</span>
       </Link>
       <div className="navbar-links">
         {!token ? (
-          <Link to="/">Login</Link>
+          <Link to="/" className={isActive('/')}>
+            Sign In
+          </Link>
         ) : (
           <>
-            <Link to="/book">Book Parcel</Link>
-            <Link to="/my-parcels">My Parcels</Link>
-            {role === 'agent' && <Link to="/agent">Agent Panel</Link>}
-            <span style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
-              {customer?.name} ({role})
-            </span>
+            <Link to="/book" className={isActive('/book')}>
+              Book Parcel
+            </Link>
+            <Link to="/my-parcels" className={isActive('/my-parcels')}>
+              My Parcels
+            </Link>
+            {role === 'agent' && (
+              <Link to="/agent" className={isActive('/agent')}>
+                Agent Panel
+              </Link>
+            )}
+            <div className="user-chip">
+              <span>{customer?.name}</span>
+              <span className="role-tag">{role}</span>
+            </div>
             <button type="button" className="btn-logout" onClick={handleLogout}>
               Logout
             </button>

@@ -30,17 +30,23 @@ const ParcelCard = ({
       </div>
 
       <div className="parcel-meta">
-        <div>
-          <strong>Destination:</strong> {destinationCity}
+        <div className="meta-item">
+          <span className="meta-label">Destination</span>
+          <span className="meta-value">{destinationCity}</span>
         </div>
-        <div>
-          <strong>Weight:</strong> {weightKg} kg
+        <div className="meta-item">
+          <span className="meta-label">Weight</span>
+          <span className="meta-value">{weightKg} kg</span>
         </div>
-        <div>
-          <strong>Service:</strong> {serviceType}
+        <div className="meta-item">
+          <span className="meta-label">Service Type</span>
+          <span className="meta-value" style={{ textTransform: 'capitalize' }}>
+            {serviceType}
+          </span>
         </div>
-        <div>
-          <strong>Charge:</strong> ₹{charge}
+        <div className="meta-item">
+          <span className="meta-label">Charge</span>
+          <span className="meta-value">₹{charge}</span>
         </div>
       </div>
 
@@ -50,7 +56,7 @@ const ParcelCard = ({
           className="btn-danger"
           onClick={() => onCancel(trackingId)}
         >
-          Cancel
+          Cancel Parcel
         </button>
       )}
     </div>
