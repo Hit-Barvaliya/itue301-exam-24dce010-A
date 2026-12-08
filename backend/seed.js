@@ -39,6 +39,23 @@ const seedData = async () => {
       console.log('Agent account already exists.');
     }
 
+    // Seed a sample customer account for quick testing
+    const customerEmail = 'customer@swiftparcel.com';
+    const existingCustomer = await Customer.findOne({ email: customerEmail });
+    if (!existingCustomer) {
+      const hashedPassword = await bcrypt.hash('customer123', 10);
+      await Customer.create({
+        name: 'Test Customer',
+        email: customerEmail,
+        password: hashedPassword,
+        phone: '9123456789',
+        role: 'customer',
+      });
+      console.log('Seeded customer account: customer@swiftparcel.com / customer123');
+    } else {
+      console.log('Customer account already exists.');
+    }
+
     await mongoose.disconnect();
     console.log('Seeding complete.');
     process.exit(0);
