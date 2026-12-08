@@ -6,6 +6,8 @@ const STATUS_COLORS = {
   cancelled: '#64748b',
 };
 
+const FLOW_STEPS = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];
+
 const ParcelCard = ({
   trackingId,
   destinationCity,
@@ -16,9 +18,10 @@ const ParcelCard = ({
   onCancel,
 }) => {
   const badgeColor = STATUS_COLORS[status] || '#64748b';
+  const stepIndex = FLOW_STEPS.indexOf(status);
 
   return (
-    <div className="parcel-card">
+    <div className="parcel-card" style={{ borderLeftColor: badgeColor }}>
       <div className="parcel-header">
         <span className="tracking-id">{trackingId}</span>
         <div className="badge-row">
@@ -49,6 +52,17 @@ const ParcelCard = ({
           <span className="meta-value">₹{charge}</span>
         </div>
       </div>
+
+      {status !== 'cancelled' && (
+        <div className="progress-track" title={`Stage: ${status}`}>
+          {FLOW_STEPS.map((step, idx) => (
+            <div
+              key={step}
+              className={`progress-step ${idx <= stepIndex ? 'done' : ''}`}
+            />
+          ))}
+        </div>
+      )}
 
       {status === 'booked' && typeof onCancel === 'function' && (
         <button
